@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Defined on bare :root as the light palette, then overridden
+ * for dark mode. Every colour used in the app resolves through these, so the
+ * two themes stay in step.
+ */
+:root {
+  --background: #fbfaf8;
+  --surface: #ffffff;
+  --surface-muted: #f4f2ee;
+  --border: #e5e1da;
+  --foreground: #1a1814;
+  --muted: #6b6559;
+  --accent: #b4530a;
+  --accent-soft: #fdf0e4;
+  --success: #1f7a4d;
+  --success-soft: #e8f5ee;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --warning: #8a6100;
+  --warning-soft: #fdf5e0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #12110f;
+    --surface: #1b1917;
+    --surface-muted: #232120;
+    --border: #322e2b;
+    --foreground: #f2efe9;
+    --muted: #a09889;
+    --accent: #f0954a;
+    --accent-soft: #2a1d12;
+    --success: #5fcf95;
+    --success-soft: #14261d;
+    --danger: #f28b82;
+    --danger-soft: #2a1614;
+    --warning: #e8bd5c;
+    --warning-soft: #2a2314;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-subtle: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Respect users who have asked for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

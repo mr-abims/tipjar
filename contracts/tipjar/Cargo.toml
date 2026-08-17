@@ -1,0 +1,17 @@
+[package]
+name = "tipjar"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+# `testutils` provides the in-memory ledger, mock auth and the mock Stellar
+# Asset Contract used by the test suite.
+soroban-sdk = { workspace = true, features = ["testutils"] }
